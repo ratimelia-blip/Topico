@@ -508,5 +508,5 @@ if(app?.canScan?.()){const D=$('dScan'),V=$('cam'),note=t=>$('scanMsg').textCont
   $('bScan').hidden=false;$('siteAt').nextSibling.data=' და დაასკანერე QR, ან აქ ჩაწერე კოდი.';$('bScan').addEventListener('pointerdown',e=>e.preventDefault());$('bScan').addEventListener('mousedown',e=>e.preventDefault());$('bScan').onclick=scan;
   $('byCode').onclick=()=>{D.close();$('code').focus()};D.addEventListener('close',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden&&V.srcObject&&D.open)D.close()})}
 /* the app waits for this word: files that never say it are dropped */
-if(app?.ready&&rank?.size>5000&&$('board').lastElementChild.innerHTML)app.ready();if(app?.version)$('dHelp').querySelector('p:last-of-type').insertAdjacentText('beforeend',' · ვერსია '+app.version());
+if(app?.ready&&rank?.size>5000&&$('board').lastElementChild.innerHTML)app.ready();if(app?.version)$('dHelp').querySelector('p:last-of-type').insertAdjacentHTML('beforeend',' · ვერსია '+app.version()+' <span id=news></span>');if(app?.news)$('dHelp').querySelector('h2').addEventListener('click',()=>$('news').textContent='· '+app.news());
 }</script></body></html>
