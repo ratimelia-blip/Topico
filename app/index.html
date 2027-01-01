@@ -174,6 +174,7 @@ function compute(n){const a=DATA.games[n],sc=new Float32Array(N),near=DATA.near[
   for(const i of DATA.down[n]||[])sc[i]-=.15;
   sc[a]=99;orderNow=[...sc.keys()].sort((x,y)=>sc[y]-sc[x]);scores=orderNow.map(i=>sc[i]);
   const fair=i=>sc[i]-CFG.hub*HUB[i];orderNow=[a,...orderNow.slice(1,400).sort((x,y)=>fair(y)-fair(x)),...orderNow.slice(400)]; // only the close ones change places, so the scale stays as it was fitted
+  const first=DATA.front?.[n];if(first){const f=new Set(first);orderNow=[a,...first,...orderNow.filter(i=>i!==a&&!f.has(i))]} // read through by hand: these stand first, in this order
   raw=sc;target=a}
 /* the big dictionary loads in the background: words by how common they are (dictionary forms first), meanings packed as 32 small codes each,
    verb forms per word, synonym pairs, endings */
