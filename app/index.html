@@ -60,14 +60,14 @@ form button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50
 .typing #now:not(.empty){position:absolute;left:0;right:0;top:0;margin:0;transform:translateY(calc(-100% - 8px));padding:7px;border-radius:21px;background:var(--card);box-shadow:0 5px 14px #3b1d2c40}.typing #msg:not(:empty){margin:6px 9px 2px}.typing #latest:empty+#msg{margin-top:2px}
 .row{position:relative;height:42px;border-radius:12px;background:var(--glass);overflow:hidden;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 15px;font-weight:600}
 .row i{position:absolute;inset:0 auto 0 0;border-radius:12px;background:linear-gradient(90deg,var(--a),var(--b))}.row span,.row b{position:relative}.row b{font-weight:800;font-variant-numeric:tabular-nums}
-.gold{--n:#3b1d2c}.gold b::before{content:'★';margin-right:5px;color:#c27a08;font-size:.8em}.deep span{color:#fffaf0}.row.gold>i::after,.big.gold>i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#ffe9a655 50%,transparent 60%);background-size:260% 100%;animation:shine 3.2s linear infinite}@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}.big.gold{animation:near1 1.3s ease-in-out infinite alternate}@keyframes near1{to{box-shadow:0 0 0 5px #f5c03c66}}@media(prefers-reduced-motion:reduce){.gold,.gold>i{animation:none!important}}
+.gold{--n:#3b1d2c}.deep span{color:#fffaf0}.big.gold{box-shadow:0 0 0 3px #f5c03c99}
 .hot{--a:var(--hot0);--b:var(--hot);--n:#17653a}.warm{--a:var(--warm0);--b:var(--warm);--n:#7a5600}.cold{--a:var(--cold0);--b:var(--cold);--n:#a03226}
 .row.far b{color:#a03226}.row.last::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink)}
 .big{position:relative;overflow:hidden;height:49px;border-radius:14px;background:var(--glass);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;font-weight:800;font-size:20.7px}
 .big i{position:absolute;inset:0;border-radius:14px;background:linear-gradient(90deg,var(--a) calc(100% - var(--p)),var(--b));transform:translateX(calc(var(--p) - 100%))}
 .big span,.big b{position:relative}.big b{font-size:22.5px;color:var(--n);font-variant-numeric:tabular-nums}.big.full b{color:var(--ink)}
 .big.new i{animation:fill .6s cubic-bezier(.2,.9,.3,1)}@keyframes fill{from{transform:translateX(-100%)}}
-.big.new.hot::before{content:"";position:absolute;inset:0;z-index:1;background:#fff;opacity:0;animation:flash .5s .45s ease-out}@keyframes flash{25%{opacity:.5}}
+
 
 .tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.tools button{flex:1 1 130px}#tools{align-items:center;flex-wrap:nowrap}#tools strong{flex:1;font-weight:800;white-space:nowrap}
 #tools button{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px}#tools button b{color:#7a5600;font-weight:800}#tools button:first-of-type .ic,#bLen .ic{color:#a06a00}#tools #bGive{padding:0;width:48px;justify-content:center}#bLen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-bottom:10px}#bLen[hidden]{display:none}#bLen.new{background:#f9d56e}#bLen.new .ic{color:inherit}#tries{white-space:nowrap}#dGive .tools button{white-space:nowrap;flex:1 1 auto;padding-left:12px;padding-right:12px}#bHint.none{opacity:.45}.gain{animation:gain .7s}@keyframes gain{40%{transform:scale(1.12);background:#f9d56e}}
@@ -343,7 +343,7 @@ function draw(){
     $('end').innerHTML=`${g.s==='won'?`<small>${rec?'ახალი რეკორდი!':'გამოიცანი!'}</small>`:''}<h2>${a}</h2>${g.s==='won'?`<dl><div><dd>${o}</dd><dt>ცდა</dt></div><div><dd>${g.h}</dd><dt>მინიშნება</dt></div>${top<1e9?`<div><dd>${Math.min(o,top)}</dd><dt>რეკორდი</dt></div>`:''}</dl>`:'<p>ამჯერად ვერ გამოიცანი. ეს იყო საიდუმლო სიტყვა.</p>'}<button id="next" class="go">შემდეგი თამაში</button><div><button id="show">ახლო სიტყვები</button><button id="copy">გაზიარება</button></div>`;
     $('next').onclick=next;$('show').onclick=()=>{$('near').innerHTML=orderNow.filter(known).slice(0,60).map(i=>row(W[i],rank.get(W[i]))).join('');$('dNear').showModal()};
     $('copy').onclick=async e=>{const c={gold:0,hot:0,warm:0,cold:0};g.g.forEach(w=>c[lvl(rank.get(w))]++);
-      const t=`ტოპიკო: ${g.s==='won'?'გამოვიცანი':'დავნებდი'}. ცდა ${g.g.length-g.h}, მინიშნება ${g.h}${g.l?', ასოები ✓':''}.\n⭐ ${c.gold} 🟩 ${c.hot} 🟨 ${c.warm} 🟥 ${c.cold}`;
+      const t=`ტოპიკო: ${g.s==='won'?'გამოვიცანი':'დავნებდი'}. ცდა ${g.g.length-g.h}, მინიშნება ${g.h}${g.l?', ასოები ✓':''}.\n🎯 ${c.gold} 🟩 ${c.hot} 🟨 ${c.warm} 🟥 ${c.cold}`;
       if(touch.matches&&navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}
       try{await navigator.clipboard.writeText(t);e.target.textContent='დაკოპირდა'}catch{say('კოპირება ვერ მოხერხდა')}}}
 }
